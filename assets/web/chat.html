@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能问答 · 校园事务 AI 助手</title>
+  <meta name="description" content="校园事务智能问答——基于官网知识库与联网搜索" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body style="height:100vh; overflow:hidden;">
+  <header class="navbar">
+    <a class="brand" href="/">
+      <span class="logo">校</span>
+      校园事务 AI 助手
+    </a>
+    <nav class="nav-links">
+      <a data-nav="index" href="/">首页</a>
+      <a data-nav="chat" href="/chat">智能问答</a>
+      <a data-nav="kb" href="/kb">知识库</a>
+    </nav>
+  </header>
+
+  <main class="chat-page">
+    <div class="chat-header">
+      <div>
+        <h1>💬 校园事务智能问答</h1>
+        <p style="color: var(--text-sub); font-size: 13px; margin-top: 2px;">
+          <span class="status-dot"></span>
+          在线 · <span id="statusText">就绪</span> · <span id="stateInfo"></span>
+        </p>
+      </div>
+      <button class="btn-ghost" id="clearBtn" style="padding: 7px 14px; font-size: 13px;">🗑 清空对话</button>
+    </div>
+
+    <div class="chat-window" id="chatWindow"></div>
+
+    <div style="max-width: 64px; margin: 0 auto;"></div>
+
+    <div class="chat-input-bar">
+      <textarea id="chatInput" placeholder="输入你的校园事务问题，如：学生证怎么补办？（Enter 发送，Shift+Enter 换行）" rows="1"></textarea>
+      <button id="sendBtn" title="发送">➤</button>
+    </div>
+  </main>
+
+  <script src="/static/js/main.js"></script>
+  <script src="/static/js/chat.js"></script>
+</body>
+</html>

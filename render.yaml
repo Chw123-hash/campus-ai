@@ -1,0 +1,18 @@
+# Render 云平台一键部署配置（Render.com）
+# 用法：在 Render 控制台 -> New -> Blueprint -> 关联本仓库即可
+services:
+  - type: web
+    name: campus-ai-assistant
+    runtime: docker
+    plan: free
+    # 部署后访问地址形如: https://campus-ai-assistant.onrender.com
+    envVars:
+      # 修改为你的模型 Key（火山方舟 / DeepSeek / Kimi 等 OpenAI 兼容接口）
+      - key: CAMPUS_AI_API_KEY
+        sync: false
+      - key: CAMPUS_AI_BASE_URL
+        value: https://ark.cn-beijing.volces.com/api/v3
+      - key: CAMPUS_AI_MODEL
+        value: doubao-seed-2-1-turbo-260628
+      - key: COZE_WORKSPACE_PATH
+        value: /app

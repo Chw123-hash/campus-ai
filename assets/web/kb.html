@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>知识库 · 校园事务 AI 助手</title>
+  <meta name="description" content="校园事务 AI 助手知识库说明——RAG 检索原理与已导入资料" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/">
+      <span class="logo">校</span>
+      校园事务 AI 助手
+    </a>
+    <nav class="nav-links">
+      <a data-nav="index" href="/">首页</a>
+      <a data-nav="chat" href="/chat">智能问答</a>
+      <a data-nav="kb" href="/kb">知识库</a>
+      <a class="btn-primary" href="/chat">开始对话</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <h2>📚 知识库说明</h2>
+      <p class="lead">
+        助手采用 <strong>RAG（检索增强生成）</strong> 方案：回答前先从校园官方知识库中检索相关资料，
+        再由大模型基于资料生成回答，做到<strong>有依据、可溯源</strong>。
+      </p>
+
+      <div class="arch-grid" style="margin-bottom: 36px;">
+        <div class="arch-item">
+          <span class="step">①</span>
+          <h4>文档采集</h4>
+          <p>从学校官网抓取通知公告、规章制度、办事指南、校历等公开资料，统一清洗为纯文本。</p>
+        </div>
+        <div class="arch-item">
+          <span class="step">②</span>
+          <h4>向量化索引</h4>
+          <p>将文本按语义分块并向量化存储到知识库，形成可被语义检索的索引。</p>
+        </div>
+        <div class="arch-item">
+          <span class="step">③</span>
+          <h4>语义检索</h4>
+          <p>用户提问后，将问题向量化并检索最相关的内容片段，作为回答依据。</p>
+        </div>
+        <div class="arch-item">
+          <span class="step">④</span>
+          <h4>生成回答</h4>
+          <p>大模型结合检索片段生成回答，并标注来源；不足时自动联网搜索补充。</p>
+        </div>
+      </div>
+
+      <h3 style="margin-bottom: 14px;">已导入资料（来源：呼和浩特职业技术大学官网 www.hhpu.edu.cn）</h3>
+      <table class="kb-table">
+        <thead>
+          <tr>
+            <th>资料类型</th>
+            <th>说明</th>
+            <th>状态</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>各职能部门服务师生热线电话</td>
+            <td>教务处 / 学生工作处 / 后勤管理处 等联系方式与业务分工</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+          <tr>
+            <td>学校简介</td>
+            <td>学校沿革、办学规模、院系设置等基本情况</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+          <tr>
+            <td>学籍管理制度</td>
+            <td>休学、复学、退学、转专业、毕业证办理等规定</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+          <tr>
+            <td>新生入学资格复查</td>
+            <td>新生报到与入学资格复查工作要求</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+          <tr>
+            <td>学校校历</td>
+            <td>各学年学期起止时间、教学安排</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+          <tr>
+            <td>通知公告栏目</td>
+            <td>学生代表大会、团员发展、活动通知等最新公告</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+          <tr>
+            <td>教务处 / 学生工作部首页</td>
+            <td>部门介绍、政策文件、工作动态</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+          <tr>
+            <td>播放通知 / 新闻动态</td>
+            <td>校园新闻与活动动态（实时更新）</td>
+            <td><span class="tag">已导入</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="lead" style="margin-top: 24px; font-size: 14px;">
+        💡 <strong>知识库如何扩展？</strong> 编辑项目根目录的
+        <code>scripts/import_kb.py</code>，在 <code>CAMPUS_URLS</code> 中加入更多官网页面链接，
+        执行 <code>uv run python scripts/import_kb.py</code> 即可增量导入，无需改动其他代码。
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>校园事务 AI 问答助手 · 毕业设计作品 · 基于 LangGraph / FastAPI / 向量检索 构建</p>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
