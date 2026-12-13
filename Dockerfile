@@ -10,6 +10,9 @@ ENV PYTHONUNBUFFERED=1 \
 
 WORKDIR /app
 
+# pycairo / dbus-python / PyGObject 需要从源码编译
+RUN apt-get update && apt-get install -y --no-install-recommends build-essential pkg-config dbus libcairo2-dev libdbus-1-dev libglib2.0-dev libgirepository1.0-dev && rm -rf /var/lib/apt/lists/*
+
 # 安装 uv 依赖管理工具
 RUN pip install --no-cache-dir uv
 
