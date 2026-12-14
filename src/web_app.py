@@ -160,7 +160,7 @@ async def chat(req: ChatRequest):
                 stream_mode="messages",
             ):
                 # 仅透出 AI 回复文本增量；工具调用等信息由 Agent 内部处理
-                if getattr(chunk, "type", "") == "ai" and getattr(chunk, "content", None):
+                if isinstance(chunk, AIMessageChunk) and getattr(chunk, "content", None):
                     yield _sse({"type": "delta", "content": chunk.content})
         except Exception as e:  # noqa: BLE001 - 流式接口需要兜底并通知前端
             logger.exception("对话处理失败")
