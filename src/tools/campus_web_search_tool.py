@@ -9,6 +9,7 @@
 """
 
 import html
+import os
 import re
 import urllib.parse
 import urllib.request
@@ -133,8 +134,25 @@ def _free_web_search(query: str, limit: int = FREE_MAX) -> str:
     return "联网搜索暂不可用。原因: " + " | ".join(errors)
 
 
+def _platform_search_available() -> bool:
+    """判断平台联网搜索是否可用。
+
+    平台 SearchClient 依赖 Coze 工作负载身份凭据（COZE_WORKLOAD_IDENTITY_API_KEY），
+    独立部署（Railway/Render 等）时没有该凭据，调用会长时间挂起或失败，
+    因此必须直接降级到免费公开搜索源，保证秒级响应。
+    """
+    return bool(os.getenv("COZE_WORKLOAD_IDENTITY_API_KEY"))
+
+
 def _web_search(query: str) -> str:
     """执行联网搜索，返回格式化的网页结果。"""
+    # 独立部署：没有平台凭据时直接走免费公开搜索源，避免 SearchClient 挂起
+    if not _platform_search_available():
+        fallback = _free_web_search(query)
+        if "暂不可用" not in fallback:
+            return fallback
+        return f"联网搜索暂不可用。{fallback}"
+
     ctx = request_context.get() or new_context(method="campus_web_search")
     try:
         response = SearchClient(ctx=ctx).web_search(
