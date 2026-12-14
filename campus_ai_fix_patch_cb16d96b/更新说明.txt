@@ -1,0 +1,17 @@
+校园事务AI问答助手 - 修复补丁
+================================
+修复内容：
+1. src/tools/campus_knowledge_tool.py
+   - 独立部署（Railway）时不再调用平台知识库SDK，直接使用本地资料库，避免长时间挂起导致页面一直"正在思考"
+2. src/tools/campus_web_search_tool.py
+   - 独立部署时不再调用平台搜索SDK，直接使用免费公开搜索源，避免挂起
+3. assets/data/campus_pages.json
+   - 扩充本地校园知识库内容（新生入学/学生证补办/宿舍/图书馆/校园卡/请假/选课/成绩/考试/论文/专升本等）
+
+更新方法（GitHub 网页版）：
+1. 打开仓库 https://github.com/Chw123-hash/campus-ai
+2. 逐个点击以下文件路径，用 "Add file -> Upload files" 上传覆盖：
+   - src/tools/campus_knowledge_tool.py
+   - src/tools/campus_web_search_tool.py
+   - assets/data/campus_pages.json
+3. 提交后回到 Railway 点 Redeploy 重新部署，等 Active 即可。
