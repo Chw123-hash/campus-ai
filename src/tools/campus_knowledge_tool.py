@@ -71,10 +71,26 @@ def _local_kb_search(query: str, top_k: int = 3) -> str:
     return "\n\n".join(parts)
 
 
+def _platform_kb_available() -> bool:
+    """判断平台知识库是否可用。
+
+    平台知识库依赖 Coze 工作负载身份凭据（COZE_WORKLOAD_IDENTITY_API_KEY），
+    独立部署（Railway/Render 等）时没有该凭据，调用 KnowledgeClient 会长时间
+    挂起或失败，因此必须直接降级到本地资料库，保证秒级响应。
+    """
+    return bool(os.getenv("COZE_WORKLOAD_IDENTITY_API_KEY"))
+
+
 def _kbase_search(query: str) -> str:
     """执行知识库语义检索，返回格式化结果字符串。"""
-    ctx = request_context.get() or new_context(method="campus_knowledge_search")
     local_note = "\n\n（当前使用本地资料库模式）"
+
+    # 独立部署：没有平台凭据时直接走本地资料库，避免 KnowledgeClient 挂起
+    if not _platform_kb_available():
+        local = _local_kb_search(query)
+        return (local + local_note) if local else "校园知识库中暂无与问题相关的内容，可尝试联网搜索获取最新信息。"
+
+    ctx = request_context.get() or new_context(method="campus_knowledge_search")
     try:
         client = KnowledgeClient(config=Config(), ctx=ctx)
         response = client.search(
